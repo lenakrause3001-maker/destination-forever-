@@ -509,42 +509,33 @@ footer{color:#59432F}
 <script>
 (function(){
   function initInvitation(){
-    var gate = document.getElementById('inviteGate');
-    var seal = document.getElementById('openInvitation');
-    var envelope = gate && gate.querySelector('.invite-envelope');
-    if (!gate || !seal || gate.dataset.inviteReady === 'true') return;
-    gate.dataset.inviteReady = 'true';
-
+    var gate=document.getElementById('inviteGate');
+    var seal=document.getElementById('openInvitation');
+    var envelope=gate&&gate.querySelector('.invite-envelope');
+    if(!gate||!seal||gate.dataset.inviteReady==='true') return;
+    gate.dataset.inviteReady='true';
+    var opened=false;
     function openInvitation(event){
-      if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      if (gate.classList.contains('opening') || gate.classList.contains('is-opening')) return;
+      if(event){event.preventDefault();event.stopPropagation();}
+      if(opened) return;
+      opened=true;
       gate.classList.add('opening');
-      seal.disabled = true;
-      window.setTimeout(function(){ gate.classList.add('is-opening'); }, 1250);
-      window.setTimeout(function(){ gate.setAttribute('aria-hidden','true'); }, 2200);
+      document.body.classList.add('invitation-open');
+      seal.disabled=true;
+      window.setTimeout(function(){gate.classList.add('is-opening');},1250);
+      window.setTimeout(function(){gate.setAttribute('aria-hidden','true');},2200);
     }
-
-    /* Button + gesamte Umschlagfläche: zuverlässiger auf Touch-Geräten */
-    seal.addEventListener('click', openInvitation);
-    seal.addEventListener('pointerup', openInvitation);
-    if (envelope) {
-      envelope.addEventListener('click', openInvitation);
-      envelope.addEventListener('pointerup', openInvitation);
-    }
-    gate.addEventListener('click', function(e){
-      if (e.target === gate) openInvitation(e);
-    });
+    /* Capture-Handler fängt den Tap zuverlässig ab; Touch-Fallback für iOS. */
+    gate.addEventListener('click',function(e){
+      if(e.target===gate||e.target===seal||seal.contains(e.target)||(envelope&&envelope.contains(e.target))) openInvitation(e);
+    },true);
+    seal.addEventListener('touchend',openInvitation,{passive:false});
+    seal.addEventListener('click',openInvitation);
+    if(envelope) envelope.addEventListener('click',openInvitation);
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initInvitation, {once:true});
-  } else {
-    initInvitation();
-  }
-  window.addEventListener('pageshow', initInvitation);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initInvitation,{once:true});
+  else initInvitation();
+  window.addEventListener('pageshow',initInvitation);
 })();
 </script>
 <header class="passport-cover">
@@ -965,7 +956,8 @@ renderAdmin();
 
 <!-- Spotify player: Spotify requires its own visible playback controls -->
 <style>
-#wedding-music-dock{position:fixed;z-index:99999;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));background:#FFFAF2;border:1px solid #B39455;box-shadow:0 8px 28px rgba(55,42,25,.2);padding:12px;color:#59432F}
+#wedding-music-dock{position:fixed;z-index:99999;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));background:#FFFAF2;border:1px solid #B39455;box-shadow:0 8px 28px rgba(55,42,25,.2);padding:12px;color:#59432F;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s ease}
+body.invitation-open #wedding-music-dock{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
 #wm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 #wm-toggle{border:1px solid #B39455;background:transparent;color:#59432F;padding:6px 9px;font:10px Arial,sans-serif;cursor:pointer}
 #wedding-music-dock iframe{display:block;width:100%;height:152px;border:0;margin-top:9px;border-radius:8px}
@@ -975,15 +967,15 @@ renderAdmin();
 </style>
 <div id="wedding-music-dock" aria-label="Hochzeitsmusik">
   <div id="wm-top">
-    <span>♫ Our song · Kleiner Finger Schwur</span>
+    <span>♫ Our song · Lena & Louis</span>
     <button id="wm-toggle" type="button" aria-expanded="true">Einklappen</button>
   </div>
-  <iframe title="Spotify – Kleiner Finger Schwur"
-    src="https://open.spotify.com/embed/track/3PBPLps3EbPjBSSOpKmJ8J?utm_source=generator"
+  <iframe title="Spotify – Unser Hochzeitssong"
+    src="https://open.spotify.com/embed/track/7bT8aibsG1k6P5D5r4nSyu?utm_source=generator"
     width="100%" height="152" frameborder="0"
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="eager"></iframe>
-  <div id="wm-note">Zum Abspielen im Player auf ▶ tippen. Falls Spotify hier nicht lädt: <a id="wm-open" href="https://open.spotify.com/track/3PBPLps3EbPjBSSOpKmJ8J" target="_blank" rel="noopener">Song in Spotify öffnen</a>.</div>
+  <div id="wm-note">Zum Abspielen im Player auf ▶ tippen. Falls Spotify hier nicht lädt: <a id="wm-open" href="https://open.spotify.com/track/7bT8aibsG1k6P5D5r4nSyu" target="_blank" rel="noopener">Song in Spotify öffnen</a>.</div>
 </div>
 <script>
 (function(){
