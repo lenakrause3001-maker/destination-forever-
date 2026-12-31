@@ -478,8 +478,8 @@ footer{color:#59432F}
 @keyframes invite-arrive{0%{opacity:0;transform:translate3d(0,55vh,0) rotate(-5deg) scale(.88)}65%{opacity:1;transform:translate3d(0,-10px,0) rotate(1deg) scale(1.02)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
 .invite-eyebrow{font:10px Arial,sans-serif;letter-spacing:.28em;color:#9c8050;margin-bottom:24px;text-transform:uppercase}
 .invite-envelope{position:relative;width:min(390px,88vw);height:min(64vh,585px);min-height:360px;margin:auto;perspective:1200px;filter:drop-shadow(0 22px 24px rgba(67,49,31,.20));isolation:isolate}
-.invite-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:3px;z-index:3;transition:transform 1.05s cubic-bezier(.15,.75,.2,1),opacity .8s ease;pointer-events:none}
-.invite-letter{position:absolute;z-index:1;left:8%;right:8%;top:10%;height:78%;padding:35px 12px 12px;background:linear-gradient(145deg,#fffaf0,#f2e7d5);border:1px solid rgba(177,151,111,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.15s cubic-bezier(.18,.75,.22,1);color:#59432f;box-shadow:0 4px 15px rgba(75,53,30,.12)}
+.invite-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:3px;z-index:3;transform-origin:50% 8%;backface-visibility:hidden;transition:transform 1.15s cubic-bezier(.2,.72,.18,1),opacity .75s ease;pointer-events:none}
+.invite-letter{position:absolute;z-index:1;left:8%;right:8%;top:10%;height:78%;padding:35px 12px 12px;background:linear-gradient(145deg,#fffaf0,#f2e7d5);border:1px solid rgba(177,151,111,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.35s cubic-bezier(.16,.78,.18,1),box-shadow 1.2s ease;color:#59432f;box-shadow:0 4px 15px rgba(75,53,30,.12)}
 .invite-letter .letter-kicker{font:9px Arial,sans-serif;letter-spacing:.2em;color:#a18450}
 .invite-letter strong{font:clamp(28px,7vw,38px) Georgia,serif;font-weight:400;margin:12px 0 5px}
 .invite-letter span:last-child{font:9px Arial,sans-serif;letter-spacing:.13em;color:#8f7955}
@@ -487,10 +487,10 @@ footer{color:#59432F}
 .invite-seal span{font-size:0}
 .invite-seal:focus-visible{outline:3px solid #98733d}
 .invite-prompt{margin-top:22px;color:#8c7557;font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
-.invite-gate.opening .invite-photo{transform:translate3d(12px,-55px,150px) rotate(-5deg) scale(1.08);opacity:0}
-.invite-gate.opening .invite-letter{transform:translate3d(0,-48%,0) rotate(-1deg);z-index:7}
+.invite-gate.opening .invite-photo{transform:translate3d(0,-16%,180px) rotateX(-72deg) rotateZ(-4deg) scale(1.04);opacity:.08}
+.invite-gate.opening .invite-letter{transform:translate3d(0,-58%,90px) rotate(-1deg) scale(1.035);z-index:7;box-shadow:0 24px 42px rgba(67,49,31,.2)}
 .invite-gate.opening .invite-seal{pointer-events:none;animation:seal-fly .9s cubic-bezier(.15,.75,.2,1) forwards}
-@keyframes seal-fly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}45%{transform:translate(-42%,-145%) rotate(220deg) scale(1.35);opacity:1}100%{transform:translate(20%,-250%) rotate(760deg) scale(1.8);opacity:0}}
+@keyframes seal-fly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}35%{transform:translate(-42%,-145%) rotate(220deg) scale(1.35);opacity:1}100%{transform:translate(20%,-250%) rotate(760deg) scale(1.8);opacity:0}}
 .invite-gate.opening .invite-wrap{transform:translateY(10px)}
 @media(max-width:480px){.invite-envelope{height:min(61vh,520px);min-height:350px}.invite-eyebrow{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){.invite-gate,.invite-photo,.invite-letter,.invite-wrap,.invite-seal{transition:none;animation:none}}
@@ -522,8 +522,8 @@ footer{color:#59432F}
       gate.classList.add('opening');
       document.body.classList.add('invitation-open');
       seal.disabled=true;
-      window.setTimeout(function(){gate.classList.add('is-opening');},1250);
-      window.setTimeout(function(){gate.setAttribute('aria-hidden','true');},2200);
+      window.setTimeout(function(){gate.classList.add('is-opening');},1650);
+      window.setTimeout(function(){gate.setAttribute('aria-hidden','true');},2600);
     }
     /* Capture-Handler fängt den Tap zuverlässig ab; Touch-Fallback für iOS. */
     gate.addEventListener('click',function(e){
